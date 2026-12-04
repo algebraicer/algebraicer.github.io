@@ -1,0 +1,311 @@
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --sidebar-bg: #FFFFFF;
+  --text: rgba(0,0,0,.9);
+  --muted: rgba(0,0,0,.6);
+  --border: rgba(0,0,0,.08);
+  --line: rgba(0,0,0,.1);
+  --hover: rgba(0,0,0,.05);
+  --press: rgba(0,0,0,.075);
+  --accent: #D97757;
+  --code-bg: rgba(255,255,255,.5);
+  --code-text: #14181F;
+  --popover-shadow: 0 8px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08);
+  --hl-type: #7A3FA0; --hl-def: #1B6C8C; --hl-ctor: #A0522D;
+  --hl-kw: #B5470B; --hl-str: #2A7A3B; --hl-num: #1F6FB2; --hl-comment: rgba(0,0,0,.5); --hl-punct: rgba(0,0,0,.6);
+  --sidebar-w: 288px;
+  --header-h: 45px;
+  --btn: 28px;
+  --radius: 8px;
+}
+:root[data-theme="dark"] {
+  --bg: #191919;
+  --surface: #303030;
+  --sidebar-bg: #303030;
+  --text: rgba(255,255,255,.93);
+  --muted: rgba(255,255,255,.57);
+  --border: rgba(255,255,255,.04);
+  --line: rgba(255,255,255,.12);
+  --hover: rgba(255,255,255,.075);
+  --press: rgba(255,255,255,.15);
+  --code-bg: rgba(48,48,48,.5);
+  --code-text: #EAECF0;
+  --hl-type: #C9A0F0; --hl-def: #7CC4E0; --hl-ctor: #E0A878;
+  --hl-kw: #F0A070; --hl-str: #8CCB8F; --hl-num: #7DB8F0; --hl-comment: rgba(255,255,255,.5); --hl-punct: rgba(255,255,255,.6);
+  --popover-shadow: 0 8px 24px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #191919;
+    --surface: #303030;
+    --sidebar-bg: #303030;
+    --text: rgba(255,255,255,.93);
+    --muted: rgba(255,255,255,.57);
+    --border: rgba(255,255,255,.04);
+    --line: rgba(255,255,255,.12);
+    --hover: rgba(255,255,255,.075);
+    --press: rgba(255,255,255,.15);
+    --code-bg: rgba(48,48,48,.5);
+    --code-text: #EAECF0;
+  --hl-type: #C9A0F0; --hl-def: #7CC4E0; --hl-ctor: #E0A878;
+  --hl-kw: #F0A070; --hl-str: #8CCB8F; --hl-num: #7DB8F0; --hl-comment: rgba(255,255,255,.5); --hl-punct: rgba(255,255,255,.6);
+    --popover-shadow: 0 8px 24px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.2);
+  }
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+
+/* ---------- icon buttons ---------- */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--btn); height: var(--btn);
+  background: transparent; border: 0; border-radius: var(--radius);
+  cursor: pointer; color: var(--text);
+}
+.icon-btn:hover, .icon-btn:focus-visible { background: var(--hover); }
+.icon-btn:active { background: var(--press); }
+.icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.sidebar-toggle { position: fixed; top: calc((var(--header-h) - var(--btn)) / 2); left: 8px; z-index: 40; }
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  position: fixed; top: 0; bottom: 0; left: 0;
+  width: var(--sidebar-w);
+  display: flex; flex-direction: column;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--line);
+  transform: translateX(-100%);
+  transition: transform .2s ease;
+  z-index: 30;
+}
+body.sidebar-hover .sidebar,
+body.sidebar-pinned .sidebar,
+html.mp-sidebar-pinned-init .sidebar { transform: none; }
+html.mp-sidebar-pinned-init .sidebar { transition: none; }
+
+/* 固定ヘッダー行: 左のトグルボタン(fixed)を避けて、操作ボタンを右寄せ */
+.sidebar-head {
+  position: relative; z-index: 2; flex-shrink: 0;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  padding: 0 8px 0 44px;
+}
+/* スクロールするのはナビ領域のみ */
+.sidebar-nav {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 4px 16px;
+}
+.sidebar a {
+  display: flex; align-items: center; flex-shrink: 0; height: 32px; padding: 0 10px; border-radius: var(--radius);
+  font-size: .875rem; color: var(--text); text-decoration: none;
+}
+.sidebar a:hover { background: var(--hover); }
+.sidebar a[aria-current="page"] { background: var(--hover); color: var(--accent); font-weight: 600; }
+
+/* ---------- main / header ---------- */
+main { min-height: 100vh; display: flex; flex-direction: column; transition: margin-left .2s ease; }
+html.mp-sidebar-pinned-init main { transition: none; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 8px 0 44px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.site-title { margin: 0; font-size: .875rem; font-weight: 500; flex: 1; }
+.content { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+.content h1 { font-size: 1.8rem; line-height: 1.3; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px; margin: 16px 0;
+}
+.card h2 { margin-top: 0; font-size: 1.1rem; }
+
+/* ---------- code block ---------- */
+/* 外枠(.code-block)が背景と枠を持ち、pre は透明。ボタンは pre の外に置く(ハイライタ非干渉) */
+.code-block {
+  position: relative; margin: 16px 0;
+  background: var(--code-bg);
+  border: .5px solid var(--border); border-radius: 12px;
+}
+.code-block pre {
+  margin: 0; padding: 14px; background: transparent; border: 0; border-radius: 12px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  color: var(--code-text);
+}
+.code-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
+  font-size: .875rem; line-height: 1.625; tab-size: 2;
+}
+.code-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px 0 14px;
+  min-height: 37px; box-sizing: border-box;
+}
+.code-lang {
+  font-size: .75rem; letter-spacing: .02em; line-height: 1;
+  color: var(--muted);
+  user-select: none; -webkit-user-select: none;
+}
+.code-copy {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--btn); height: var(--btn); padding: 0;
+  background: transparent; color: var(--muted);
+  border: 0; border-radius: var(--radius); cursor: pointer;
+}
+.code-copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.code-copy:hover, .code-copy:focus-visible { background: var(--hover); color: var(--text); }
+.code-copy:active { background: var(--press); }
+.code-copy .icon-check { display: none; }
+/* ボタンは高さ0の sticky ラッパー内。ブロックが見えている間はヘッダー直下に留まる */
+.code-actions { position: sticky; top: var(--header-h); height: 0; z-index: 1; }
+.code-actions .code-copy { position: absolute; top: 9px; right: 12px; opacity: 0; transition: opacity .15s; }
+.code-block:hover .code-copy, .code-block:focus-within .code-copy, .code-actions .code-copy.copied { opacity: 1; }
+@media (hover: none) { .code-actions .code-copy { opacity: 1; } }
+.code-copy.copied { color: var(--text); }
+.code-copy.copied .icon-copy { display: none; }
+.code-copy.copied .icon-check { display: block; }
+
+/* 折りたたみ: JS が高さを測り、--fold-lines 行を超えるブロックだけ .is-folded とボタンを付ける */
+.code-block { --fold-lines: 10; scroll-margin-top: calc(var(--header-h) + 8px); }
+.code-block.is-folded pre {
+  box-sizing: border-box;
+  max-height: calc(var(--fold-lines) * 1.625 * .875rem + 28px);
+  overflow-y: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+}
+.code-fold {
+  display: block; width: 100%; margin: 0; padding: 8px 12px;
+  background: transparent; color: var(--muted);
+  border: 0; border-top: .5px solid var(--border); border-radius: 0 0 12px 12px;
+  font: inherit; font-size: .75rem; line-height: 1.4; cursor: pointer;
+}
+.code-fold[hidden] { display: none; }
+.code-fold:hover, .code-fold:focus-visible { background: var(--hover); color: var(--text); }
+.code-fold:active { background: var(--press); }
+
+/* AI 向けの読み方ガイド: 見出し(.ai-label)と薄い本文(.ai-note) */
+.ai-label { margin: 16px 0 4px; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.ai-note { margin-top: 0; font-size: .875rem; color: var(--muted); }
+
+/* ---------- footer (通常フロー: 長い時は最後に現れ、短い時は最下部) ---------- */
+.site-footer {
+  flex-shrink: 0;
+  padding: 20px;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- theme toggle icon ---------- */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme]) .theme-toggle .icon-moon { display: none; }
+}
+
+/* ---------- language switcher ---------- */
+.lang-switcher { position: relative; display: flex; }
+.lang-menu {
+  display: none; position: absolute; right: 0; top: 100%; z-index: 5;
+  min-width: 140px; margin: 0; padding: 4px; list-style: none;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--popover-shadow);
+}
+.lang-switcher.open .lang-menu { display: block; }
+.lang-menu a {
+  display: flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 6px;
+  font-size: .875rem; color: var(--text); text-decoration: none;
+}
+.lang-menu a:hover { background: var(--hover); }
+.lang-menu a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+
+/* ---------- overlay (mobile only) ---------- */
+.content-overlay {
+  display: none; position: fixed; inset: 0; z-index: 20;
+  background: rgba(0,0,0,.4);
+}
+
+/* ---------- desktop: pinned sidebar pushes content ---------- */
+@media (min-width: 769px) {
+  body.sidebar-pinned main,
+  html.mp-sidebar-pinned-init main { margin-left: var(--sidebar-w); }
+  body.sidebar-pinned .site-header,
+  html.mp-sidebar-pinned-init .site-header { padding-left: 16px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 768px) {
+  .sidebar { width: min(82vw, var(--sidebar-w)); }
+  body.sidebar-pinned .content-overlay,
+  html.mp-sidebar-pinned-init .content-overlay { display: block; }
+  .content { padding: 24px 16px 48px; }
+  .content h1 { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, main { transition: none; }
+}
+
+/* ---------- syntax highlight ---------- */
+.hl-kw { color: var(--hl-kw); font-weight: 600; }
+.hl-str { color: var(--hl-str); }
+.hl-num { color: var(--hl-num); }
+.hl-comment, .hl-doc { color: var(--hl-comment); font-style: italic; }
+.hl-punct { color: var(--hl-punct); }
+.hl-type { color: var(--hl-type); }
+.hl-def { color: var(--hl-def); font-weight: 600; }
+.hl-ctor { color: var(--hl-ctor); }
+
+/* hl_gram (glr_highlight) の12クラス */
+.hl-keyword { color: var(--hl-kw); font-weight: 600; }
+.hl-string { color: var(--hl-str); }
+.hl-number, .hl-constant { color: var(--hl-num); }
+.hl-comment { color: var(--hl-comment); font-style: italic; }
+.hl-operator, .hl-punct { color: var(--hl-punct); }
+.hl-function { color: var(--hl-def); font-weight: 600; }
+.hl-constructor { color: var(--hl-ctor); }
+.hl-doc { color: var(--hl-comment); font-style: italic; }
+
+/* ---------- nav group ---------- */
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.sidebar a.nav-child { height: 28px; padding-left: 26px; font-size: .8125rem; color: var(--muted); }
+
+/* ---------- anchor offset: sticky header に埋もれないようにする ---------- */
+[id] { scroll-margin-top: calc(var(--header-h) + 1.5em); }
+
+.nav-sub { display: flex; flex-direction: column; gap: 2px; }
+.sidebar .nav-sub a.nav-child { padding-left: 42px; font-size: .78rem; height: auto; min-height: 28px; }
+
+/* ---------- card / role / product ---------- */
+.card h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.4; }
+.role { margin: 4px 0 0; font-size: .95rem; color: var(--muted); }
+.products { margin-top: 16px; display: flex; flex-direction: column; }
+.product { padding: 14px 0; border-top: .5px solid var(--border); }
+.product h4 { margin: 0 0 4px; font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.product-group { display: block; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+.product-group:empty { display: none; }
+.product p { margin: 0; max-width: 65ch; line-height: 1.65; color: var(--muted); }
