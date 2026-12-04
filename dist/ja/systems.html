@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>algebraicer</title>
+<script>
+(() => {try{
+  const t=localStorage.getItem("mp-theme");
+  if(t)document.documentElement.setAttribute("data-theme",t);
+  if(localStorage.getItem("mp-sidebar")==="pinned")document.documentElement.classList.add("mp-sidebar-pinned-init");
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<button class="icon-btn sidebar-toggle" type="button" aria-label="サイドバーを開閉" aria-expanded="false">
+  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+</button>
+<aside class="sidebar" aria-label="メニュー">
+  <div class="sidebar-head">
+    <div class="lang-switcher">
+      <button class="icon-btn lang-toggle" type="button" aria-label="言語を変更" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+      </button>
+      <ul class="lang-menu">
+        <li><a href="../en/systems.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="../ja/systems.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
+      </ul>
+    </div>
+    <button class="icon-btn theme-toggle" type="button" aria-label="テーマを切り替え">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html">ホーム</a>
+    <div class="nav-group">
+    <a href="systems.html" aria-current="page">システム</a>
+    <a class="nav-child" href="systems.html#lang-tamer">Lang Tamer</a>
+    <div class="nav-sub">
+    <a class="nav-child" href="systems.html#syntax-codegen">Syntax Tamer: Codegen Edition</a>
+    <a class="nav-child" href="systems.html#syntax-interpreter">Syntax Tamer: Interpreter Edition</a>
+    <a class="nav-child" href="systems.html#syntax-mathlib4">Syntax Tamer: Mathlib4 Edition</a>
+    <a class="nav-child" href="systems.html#tradio">Semantics & Pragmatics Engine: tradio</a>
+    <a class="nav-child" href="systems.html#permit">Authorization Engine: permit</a>
+    </div>
+    <a class="nav-child" href="systems.html#structure-tamer">Structure Tamer</a>
+    <a class="nav-child" href="systems.html#leanpm">leanpm</a>
+    <a class="nav-child" href="systems.html#algebraic-specification">Algebraic Specification</a>
+    <a class="nav-child" href="systems.html#logifold">logifold</a>
+    <a class="nav-child" href="systems.html#ordet">ordet</a>
+    <a class="nav-child" href="systems.html#span">span</a>
+    </div>
+    <a href="principles.html">エンジニアリング原則</a>
+    <a href="about.html">概要</a>
+    <div class="nav-group">
+    <a href="contact.html">お問い合わせ</a>
+    <a class="nav-child" href="contact.html#ca">CA 公開鍵</a>
+    <a class="nav-child" href="contact.html#url">url</a>
+    <div class="nav-sub">
+    <a class="nav-child" href="contact.html#url-send-sample">send-sample</a>
+    </div>
+    <a class="nav-child" href="contact.html#contact">contact</a>
+    <div class="nav-sub">
+    <a class="nav-child" href="contact.html#send-sample">send-sample</a>
+    <div class="nav-sub">
+    <a class="nav-child" href="contact.html#signed">signed</a>
+    </div>
+    </div>
+    </div>
+  </nav>
+</aside>
+<div class="content-overlay"></div>
+
+<main>
+  <header class="site-header">
+    <p class="site-title">algebraicer</p>
+  </header>
+
+  <div class="content">
+    <h2>システム</h2>
+    <div class="card" id="lang-tamer">
+      <h3>Lang Tamer</h3>
+      <p>形式言語の定義、生成、解釈、解析のための言語基盤。</p>
+      <div class="products">
+      <article class="product" id="syntax-codegen">
+        <h4><span class="product-group">Syntax Tamer</span><span class="product-name">Codegen Edition</span></h4>
+        <p>形式検証可能な言語定義から、外部依存のないRust製の静的パーサーのコードを自動生成する静的パーサージェネレータ。</p>
+      </article>
+      <article class="product" id="syntax-interpreter">
+        <h4><span class="product-group">Syntax Tamer</span><span class="product-name">Interpreter Edition</span></h4>
+        <p>形式検証可能な言語定義から、文法定義ライブラリと外部依存のないRust製のインタプリタの両方を自動生成する静的パーサージェネレータ。</p>
+      </article>
+      <article class="product" id="syntax-mathlib4">
+        <h4><span class="product-group">Syntax Tamer</span><span class="product-name">Mathlib4 Edition</span></h4>
+        <p>Mathlib4（v4.33.1）の全8,311ファイルで、すべての構文木ノード、定理、マクロを含む構文木の完全な一致を達成した、外部依存のないRust製の動的パーサー。</p>
+      </article>
+      <article class="product" id="tradio">
+        <h4><span class="product-group">Semantics & Pragmatics Engine</span><span class="product-name">tradio</span></h4>
+        <p>意味論と語用論によって情報構造を定義できるようにする、情報構造化基盤エンジン。</p>
+      </article>
+      <article class="product" id="permit">
+        <h4><span class="product-group">Authorization Engine</span><span class="product-name">permit</span></h4>
+        <p>アクセス制御ポリシーを定義し、実行する、形式検証可能な認可エンジン。</p>
+      </article>
+      </div>
+    </div>
+    <div class="card" id="structure-tamer">
+      <h3>Structure Tamer</h3>
+      <p>構造化された情報の整理と操作のための基盤。</p>
+      <div class="products">
+      <article class="product" id="organize">
+        <h4><span class="product-group"></span><span class="product-name">organize</span></h4>
+        <p>構造化された情報で動く、タスク管理エンジンとモバイルアプリUI。</p>
+      </article>
+      </div>
+    </div>
+    <div class="card" id="leanpm">
+      <h3>leanpm</h3>
+      <p>Lean 4のツールチェーンとパッケージの管理。elanによるツールチェーン管理に、pnpmのようなシームレスなパッケージ管理ワークフローを組み合わせています。</p>
+    </div>
+    <div class="card" id="algebraic-specification">
+      <h3>Algebraic Specification</h3>
+      <p>Lean 4を基盤として、複雑なシステムを機械可読かつ数学的に厳密な仕様として記述するための形式仕様フレームワーク。Lean 4による厳密な検証を可能にします。<br>
+構文構造の忠実な解析、自動分析、検証可能な意味論を通じて、多様な分野にわたる仕様の記述と検証を実現します。</p>
+    </div>
+    <div class="card" id="logifold">
+      <h3>logifold</h3>
+      <p>極めて高いアリティの関数を扱うDSL。Lean 4の証明との統合と、WebおよびモバイルUI向けのメタデータ生成を備えています。</p>
+    </div>
+    <div class="card" id="ordet">
+      <h3>ordet</h3>
+      <p>全順序に基づく軽量なメッセージングプロトコル。信頼性が高く決定的なメッセージの順序付けを目的としています。</p>
+    </div>
+    <div class="card" id="span">
+      <h3>span</h3>
+      <p>外部依存のないRust製の宣言的スパンライブラリ。パース時にトークン単位のエラー報告を行います。</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>Powered by tradio.</small>
+  </footer>
+</main>
+
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/lang.js"></script>
+<script src="../assets/js/sidebar.js"></script>
+<script src="../assets/js/code-copy.js"></script>
+</body>
+</html>
