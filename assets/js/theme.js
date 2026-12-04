@@ -1,5 +1,5 @@
-// 保存値がある場合のみ <head> のインラインスクリプトが data-theme を付与済み。
-// 未設定時は CSS の prefers-color-scheme に従う。
+// The inline script in <head> has already set data-theme, but only when a saved value exists.
+// When unset, follow the CSS prefers-color-scheme.
 const toggleTheme = () => {
   const root = document.documentElement;
   const current = root.getAttribute("data-theme") ||
