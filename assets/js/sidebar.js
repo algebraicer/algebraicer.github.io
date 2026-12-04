@@ -40,22 +40,22 @@ if (sidebarToggleBtn) {
   sidebarToggleBtn.addEventListener("click", toggleSidebarClick);
 }
 
-// ホバーによる一時表示は、メインコンテンツ上にマウスが移ったら閉じる
+// Close the hover-triggered temporary display once the mouse moves over the main content
 if (mainContent) mainContent.addEventListener("mouseenter", clearSidebarHover);
 if (sidebarOverlay) {
   sidebarOverlay.addEventListener("mouseenter", clearSidebarHover);
   sidebarOverlay.addEventListener("click", () => setSidebarPinned(false));
 }
 
-// モバイル幅では、固定表示中にサイドバー内リンクを押したら自動で閉じる
+// On mobile widths, automatically close the pinned sidebar when a link inside it is clicked
 document.querySelectorAll(".sidebar a").forEach((link) => {
   link.addEventListener("click", () => {
     if (window.matchMedia("(max-width: 768px)").matches) setSidebarPinned(false);
   });
 });
 
-// 初期状態の復元。<head> のインラインスクリプトが付けた
-// html.mp-sidebar-pinned-init を本来の body.sidebar-pinned に引き継ぐ。
+// Restore the initial state. Carry over the
+// html.mp-sidebar-pinned-init class (set by the inline script in <head>) to the real body.sidebar-pinned.
 let storedSidebarState = null;
 try { storedSidebarState = localStorage.getItem("mp-sidebar"); } catch (e) {}
 if (storedSidebarState === "pinned") document.body.classList.add("sidebar-pinned");
