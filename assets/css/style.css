@@ -98,14 +98,14 @@ body.sidebar-pinned .sidebar,
 html.mp-sidebar-pinned-init .sidebar { transform: none; }
 html.mp-sidebar-pinned-init .sidebar { transition: none; }
 
-/* 固定ヘッダー行: 左のトグルボタン(fixed)を避けて、操作ボタンを右寄せ */
+/* Fixed header row: right-align the action buttons to avoid the fixed toggle button on the left */
 .sidebar-head {
   position: relative; z-index: 2; flex-shrink: 0;
   height: var(--header-h);
   display: flex; align-items: center; justify-content: flex-end; gap: 4px;
   padding: 0 8px 0 44px;
 }
-/* スクロールするのはナビ領域のみ */
+/* Only the nav area scrolls */
 .sidebar-nav {
   flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column; gap: 2px;
@@ -140,7 +140,7 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .card h2 { margin-top: 0; font-size: 1.1rem; }
 
 /* ---------- code block ---------- */
-/* 外枠(.code-block)が背景と枠を持ち、pre は透明。ボタンは pre の外に置く(ハイライタ非干渉) */
+/* The outer frame (.code-block) owns the background and border; pre is transparent. Buttons sit outside pre (no interference with the highlighter) */
 .code-block {
   position: relative; margin: 16px 0;
   background: var(--code-bg);
@@ -176,7 +176,7 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .code-copy:hover, .code-copy:focus-visible { background: var(--hover); color: var(--text); }
 .code-copy:active { background: var(--press); }
 .code-copy .icon-check { display: none; }
-/* ボタンは高さ0の sticky ラッパー内。ブロックが見えている間はヘッダー直下に留まる */
+/* Buttons live in a zero-height sticky wrapper; while the block is visible they stay just below the header */
 .code-actions { position: sticky; top: var(--header-h); height: 0; z-index: 1; }
 .code-actions .code-copy { position: absolute; top: 9px; right: 12px; opacity: 0; transition: opacity .15s; }
 .code-block:hover .code-copy, .code-block:focus-within .code-copy, .code-actions .code-copy.copied { opacity: 1; }
@@ -185,7 +185,7 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .code-copy.copied .icon-copy { display: none; }
 .code-copy.copied .icon-check { display: block; }
 
-/* 折りたたみ: JS が高さを測り、--fold-lines 行を超えるブロックだけ .is-folded とボタンを付ける */
+/* Folding: JS measures the height and adds .is-folded and a button only to blocks exceeding --fold-lines lines */
 .code-block { --fold-lines: 10; scroll-margin-top: calc(var(--header-h) + 8px); }
 .code-block.is-folded pre {
   box-sizing: border-box;
@@ -204,11 +204,11 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .code-fold:hover, .code-fold:focus-visible { background: var(--hover); color: var(--text); }
 .code-fold:active { background: var(--press); }
 
-/* AI 向けの読み方ガイド: 見出し(.ai-label)と薄い本文(.ai-note) */
+/* Reading guide for AI: heading (.ai-label) and muted body text (.ai-note) */
 .ai-label { margin: 16px 0 4px; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
 .ai-note { margin-top: 0; font-size: .875rem; color: var(--muted); }
 
-/* ---------- footer (通常フロー: 長い時は最後に現れ、短い時は最下部) ---------- */
+/* ---------- footer (normal flow: appears at the end when content is long, at the bottom when short) ---------- */
 .site-footer {
   flex-shrink: 0;
   padding: 20px;
@@ -280,7 +280,7 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .hl-def { color: var(--hl-def); font-weight: 600; }
 .hl-ctor { color: var(--hl-ctor); }
 
-/* hl_gram (glr_highlight) の12クラス */
+/* The 12 classes of hl_gram (glr_highlight) */
 .hl-keyword { color: var(--hl-kw); font-weight: 600; }
 .hl-string { color: var(--hl-str); }
 .hl-number, .hl-constant { color: var(--hl-num); }
@@ -294,7 +294,7 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .nav-group { display: flex; flex-direction: column; gap: 2px; }
 .sidebar a.nav-child { height: 28px; padding-left: 26px; font-size: .8125rem; color: var(--muted); }
 
-/* ---------- anchor offset: sticky header に埋もれないようにする ---------- */
+/* ---------- anchor offset: keep targets from being hidden under the sticky header ---------- */
 [id] { scroll-margin-top: calc(var(--header-h) + 1.5em); }
 
 .nav-sub { display: flex; flex-direction: column; gap: 2px; }
