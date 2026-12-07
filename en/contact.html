@@ -177,10 +177,11 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
         <button class="code-copy" type="button" aria-label="Copy code" data-label-copy="Copy code" data-label-done="Copied"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </div>
       <div class="code-head"><span class="code-lang">bash</span></div>
-      <pre><code class="language-bash"># POST https://algebraicer-contact.algebraicspec.workers.dev/url
-# Content-Type: text/plain; charset=utf-8
-# body = urlRequestBody sample
-# curl -X POST https://algebraicer-contact.algebraicspec.workers.dev/url -H "Content-Type: text/plain; charset=utf-8" --data-binary 'https://example.com/taro'</code></pre>
+      <pre><code class="language-bash"><span class="hl-comment"># POST https://algebraicer-contact.algebraicspec.workers.dev/url</span>
+<span class="hl-comment"># Content-Type: text/plain; charset=utf-8</span>
+<span class="hl-comment"># body = urlRequestBody sample</span>
+<span class="hl-function">curl</span> <span class="hl-parameter">-X</span> POST https://algebraicer-contact.algebraicspec.workers.dev/url <span class="hl-parameter">-H</span> <span class="hl-string">"Content-Type: text/plain; charset=utf-8"</span> <span class="hl-parameter">--data-binary</span> <span class="hl-string">'https://example.com/taro'</span><span class="hl-operator">
+</span></code></pre>
       <button class="code-fold" type="button" hidden aria-expanded="false" data-label-expand="Show all" data-label-collapse="Collapse">Show all</button>
     </div>
     </section>
@@ -319,22 +320,23 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
         <button class="code-copy" type="button" aria-label="Copy code" data-label-copy="Copy code" data-label-done="Copied"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </div>
       <div class="code-head"><span class="code-lang">bash</span></div>
-      <pre><code class="language-bash">BODY=000ce5b1b1e794b0e5a4aae9838e0101001868747470733a2f2f6578616d706c652e636f6d2f7461726f00000021e8b387e69699e38292e38194e98081e4bb98e3818fe381a0e38195e38184e38082
-# sentAt = seconds since 1970-01-01T00:00:00Z
-# certificate = cert.der (DER, clientAuth EKU)
-# privateKey = key.pk8 (PKCS#8 DER, ML-DSA-87)
-printf '%s' "$BODY" | xxd -r -p &gt; body.bin
-lp4() { printf '%08x' "$(wc -c &lt; "$1" | tr -d ' ')" | xxd -r -p; cat "$1"; }
-DEST=example.com
-SENT=$(date +%s)
-# signed: signedRequestBody certificate privateKey DEST SENT  (mkContactRequest (name: String) (algspecUrl: String) (message: String))
-printf '%s' "$DEST" &gt; d.txt
-openssl dgst -sha256 -binary cert.der | xxd -p -c 64 | tr -d '\n' &gt; f.txt
-printf '%s' "$SENT" &gt; t.txt
-{ lp4 d.txt; lp4 f.txt; lp4 t.txt; lp4 body.bin; } &gt; signed.bin
-openssl pkeyutl -sign -inkey key.pk8 -keyform DER -rawin -in signed.bin -out sig.bin
-{ lp4 cert.der; lp4 sig.bin; printf '%04x' "$(wc -c &lt; d.txt | tr -d ' ')" | xxd -r -p; cat d.txt; printf '%016x' "$SENT" | xxd -r -p; lp4 body.bin; } &gt; envelope.bin
-curl -X POST https://algebraicer-contact.algebraicspec.workers.dev/contact -H "Content-Type: application/algbin" --data-binary @envelope.bin</code></pre>
+      <pre><code class="language-bash"><span class="hl-property">BODY=</span>000ce5b1b1e794b0e5a4aae9838e0101001868747470733a2f2f6578616d706c652e636f6d2f7461726f00000021e8b387e69699e38292e38194e98081e4bb98e3818fe381a0e38195e38184e38082<span class="hl-operator">
+</span><span class="hl-comment"># sentAt = seconds since 1970-01-01T00:00:00Z</span>
+<span class="hl-comment"># certificate = cert.der (DER, clientAuth EKU)</span>
+<span class="hl-comment"># privateKey = key.pk8 (PKCS#8 DER, ML-DSA-87)</span>
+<span class="hl-function">printf</span> <span class="hl-string">'%s'</span> <span class="hl-string">"</span><span class="hl-parameter">$BODY</span><span class="hl-string">"</span> <span class="hl-operator">|</span> <span class="hl-function">xxd</span> <span class="hl-parameter">-r</span> <span class="hl-parameter">-p</span> <span class="hl-operator">&gt;</span> body.bin<span class="hl-operator">
+</span><span class="hl-function">lp4</span><span class="hl-punct">()</span> <span class="hl-punct">{</span> <span class="hl-function">printf</span> <span class="hl-string">'%08x'</span> <span class="hl-string">"</span><span class="hl-punct">$(</span><span class="hl-function">wc</span> <span class="hl-parameter">-c</span> <span class="hl-operator">&lt;</span> <span class="hl-string">"</span><span class="hl-parameter">$1</span><span class="hl-string">"</span> <span class="hl-operator">|</span> <span class="hl-function">tr</span> <span class="hl-parameter">-d</span> <span class="hl-string">' '</span><span class="hl-punct">)</span><span class="hl-string">"</span> <span class="hl-operator">|</span> <span class="hl-function">xxd</span> <span class="hl-parameter">-r</span> <span class="hl-parameter">-p</span><span class="hl-operator">;</span> <span class="hl-function">cat</span> <span class="hl-string">"</span><span class="hl-parameter">$1</span><span class="hl-string">"</span><span class="hl-operator">;</span> <span class="hl-punct">}</span><span class="hl-operator">
+</span><span class="hl-property">DEST=</span>example.com<span class="hl-operator">
+</span><span class="hl-property">SENT=</span><span class="hl-punct">$(</span><span class="hl-function">date</span> +%s<span class="hl-punct">)</span><span class="hl-operator">
+</span><span class="hl-comment"># signed: signedRequestBody certificate privateKey DEST SENT  (mkContactRequest (name: String) (algspecUrl: String) (message: String))</span>
+<span class="hl-function">printf</span> <span class="hl-string">'%s'</span> <span class="hl-string">"</span><span class="hl-parameter">$DEST</span><span class="hl-string">"</span> <span class="hl-operator">&gt;</span> d.txt<span class="hl-operator">
+</span><span class="hl-function">openssl</span> dgst <span class="hl-parameter">-sha256</span> <span class="hl-parameter">-binary</span> cert.der <span class="hl-operator">|</span> <span class="hl-function">xxd</span> <span class="hl-parameter">-p</span> <span class="hl-parameter">-c</span> 64 <span class="hl-operator">|</span> <span class="hl-function">tr</span> <span class="hl-parameter">-d</span> <span class="hl-string">'\n'</span> <span class="hl-operator">&gt;</span> f.txt<span class="hl-operator">
+</span><span class="hl-function">printf</span> <span class="hl-string">'%s'</span> <span class="hl-string">"</span><span class="hl-parameter">$SENT</span><span class="hl-string">"</span> <span class="hl-operator">&gt;</span> t.txt<span class="hl-operator">
+</span><span class="hl-punct">{</span> <span class="hl-function">lp4</span> d.txt<span class="hl-operator">;</span> <span class="hl-function">lp4</span> f.txt<span class="hl-operator">;</span> <span class="hl-function">lp4</span> t.txt<span class="hl-operator">;</span> <span class="hl-function">lp4</span> body.bin<span class="hl-operator">;</span> <span class="hl-punct">}</span> <span class="hl-operator">&gt;</span> signed.bin<span class="hl-operator">
+</span><span class="hl-function">openssl</span> pkeyutl <span class="hl-parameter">-sign</span> <span class="hl-parameter">-inkey</span> key.pk8 <span class="hl-parameter">-keyform</span> DER <span class="hl-parameter">-rawin</span> <span class="hl-parameter">-in</span> signed.bin <span class="hl-parameter">-out</span> sig.bin<span class="hl-operator">
+</span><span class="hl-punct">{</span> <span class="hl-function">lp4</span> cert.der<span class="hl-operator">;</span> <span class="hl-function">lp4</span> sig.bin<span class="hl-operator">;</span> <span class="hl-function">printf</span> <span class="hl-string">'%04x'</span> <span class="hl-string">"</span><span class="hl-punct">$(</span><span class="hl-function">wc</span> <span class="hl-parameter">-c</span> <span class="hl-operator">&lt;</span> d.txt <span class="hl-operator">|</span> <span class="hl-function">tr</span> <span class="hl-parameter">-d</span> <span class="hl-string">' '</span><span class="hl-punct">)</span><span class="hl-string">"</span> <span class="hl-operator">|</span> <span class="hl-function">xxd</span> <span class="hl-parameter">-r</span> <span class="hl-parameter">-p</span><span class="hl-operator">;</span> <span class="hl-function">cat</span> d.txt<span class="hl-operator">;</span> <span class="hl-function">printf</span> <span class="hl-string">'%016x'</span> <span class="hl-string">"</span><span class="hl-parameter">$SENT</span><span class="hl-string">"</span> <span class="hl-operator">|</span> <span class="hl-function">xxd</span> <span class="hl-parameter">-r</span> <span class="hl-parameter">-p</span><span class="hl-operator">;</span> <span class="hl-function">lp4</span> body.bin<span class="hl-operator">;</span> <span class="hl-punct">}</span> <span class="hl-operator">&gt;</span> envelope.bin<span class="hl-operator">
+</span><span class="hl-function">curl</span> <span class="hl-parameter">-X</span> POST https://algebraicer-contact.algebraicspec.workers.dev/contact <span class="hl-parameter">-H</span> <span class="hl-string">"Content-Type: application/algbin"</span> <span class="hl-parameter">--data-binary</span> @envelope.bin<span class="hl-operator">
+</span></code></pre>
       <button class="code-fold" type="button" hidden aria-expanded="false" data-label-expand="Show all" data-label-collapse="Collapse">Show all</button>
     </div>
     </section>
