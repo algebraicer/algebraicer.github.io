@@ -12,7 +12,7 @@
   --code-bg: rgba(255,255,255,.5);
   --code-text: #14181F;
   --popover-shadow: 0 8px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08);
-  --hl-type: #7A3FA0; --hl-def: #1B6C8C; --hl-ctor: #A0522D;
+  --hl-type: #7A3FA0; --hl-def: #1B6C8C; --hl-ctor: #A0522D; --hl-param: #8A5A00; --hl-prop: #0E7C6B;
   --hl-kw: #B5470B; --hl-str: #2A7A3B; --hl-num: #1F6FB2; --hl-comment: rgba(0,0,0,.5); --hl-punct: rgba(0,0,0,.6);
   --sidebar-w: 288px;
   --header-h: 45px;
@@ -31,7 +31,7 @@
   --press: rgba(255,255,255,.15);
   --code-bg: rgba(48,48,48,.5);
   --code-text: #EAECF0;
-  --hl-type: #C9A0F0; --hl-def: #7CC4E0; --hl-ctor: #E0A878;
+  --hl-type: #C9A0F0; --hl-def: #7CC4E0; --hl-ctor: #E0A878; --hl-param: #E6C07B; --hl-prop: #6FD0BE;
   --hl-kw: #F0A070; --hl-str: #8CCB8F; --hl-num: #7DB8F0; --hl-comment: rgba(255,255,255,.5); --hl-punct: rgba(255,255,255,.6);
   --popover-shadow: 0 8px 24px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.2);
 }
@@ -48,7 +48,7 @@
     --press: rgba(255,255,255,.15);
     --code-bg: rgba(48,48,48,.5);
     --code-text: #EAECF0;
-  --hl-type: #C9A0F0; --hl-def: #7CC4E0; --hl-ctor: #E0A878;
+  --hl-type: #C9A0F0; --hl-def: #7CC4E0; --hl-ctor: #E0A878; --hl-param: #E6C07B; --hl-prop: #6FD0BE;
   --hl-kw: #F0A070; --hl-str: #8CCB8F; --hl-num: #7DB8F0; --hl-comment: rgba(255,255,255,.5); --hl-punct: rgba(255,255,255,.6);
     --popover-shadow: 0 8px 24px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.2);
   }
@@ -280,7 +280,7 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .hl-def { color: var(--hl-def); font-weight: 600; }
 .hl-ctor { color: var(--hl-ctor); }
 
-/* The 12 classes of hl_gram (glr_highlight) */
+/* The 13 classes of syntax_tamer_static_highlight */
 .hl-keyword { color: var(--hl-kw); font-weight: 600; }
 .hl-string { color: var(--hl-str); }
 .hl-number, .hl-constant { color: var(--hl-num); }
@@ -289,6 +289,8 @@ html.mp-sidebar-pinned-init main { transition: none; }
 .hl-function { color: var(--hl-def); font-weight: 600; }
 .hl-constructor { color: var(--hl-ctor); }
 .hl-doc { color: var(--hl-comment); font-style: italic; }
+.hl-parameter { color: var(--hl-param); }
+.hl-property { color: var(--hl-prop); }
 
 /* ---------- nav group ---------- */
 .nav-group { display: flex; flex-direction: column; gap: 2px; }

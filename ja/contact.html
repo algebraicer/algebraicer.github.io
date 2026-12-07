@@ -177,7 +177,7 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
         <button class="code-copy" type="button" aria-label="コードをコピー" data-label-copy="コードをコピー" data-label-done="コピーしました"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </div>
       <div class="code-head"><span class="code-lang">bash</span></div>
-      <pre><code class="language-bash"># POST https://example.com/api/v1/url
+      <pre><code class="language-bash"># POST https://algebraicer-contact.algebraicspec.workers.dev/url
 # Content-Type: text/plain; charset=utf-8
 # body = urlRequestBody sample
 # curl -X POST https://algebraicer-contact.algebraicspec.workers.dev/url -H "Content-Type: text/plain; charset=utf-8" --data-binary 'https://example.com/taro'</code></pre>
@@ -211,7 +211,7 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
 <span class="hl-keyword">def</span> <span class="hl-function">hasPrimary</span> <span class="hl-punct">(</span><span class="hl-parameter">cs</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">ContactMethod</span><span class="hl-punct">)</span> <span class="hl-punct">:</span> <span class="hl-type">Prop</span> <span class="hl-operator">:=</span>
   <span class="hl-keyword">∃</span> <span class="hl-parameter">c</span><span class="hl-punct">,</span> <span class="hl-parameter">c</span> <span class="hl-operator">∈</span> <span class="hl-parameter">cs</span> <span class="hl-operator">∧</span> <span class="hl-parameter">c</span><span class="hl-punct">.</span><span class="hl-function">isPrimary</span>
 
-<span class="hl-keyword">structure</span> <span class="hl-parameter">ContactRequest</span> <span class="hl-keyword">where</span>
+<span class="hl-keyword">structure</span> <span class="hl-type">ContactRequest</span> <span class="hl-keyword">where</span>
   <span class="hl-property">name</span> <span class="hl-punct">:</span> <span class="hl-type">String</span>
   <span class="hl-property">contacts</span> <span class="hl-punct">:</span> <span class="hl-punct">{</span> <span class="hl-parameter">cs</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">ContactMethod</span> <span class="hl-operator">//</span> <span class="hl-function">hasPrimary</span> <span class="hl-parameter">cs</span> <span class="hl-punct">}</span>
   <span class="hl-property">message</span> <span class="hl-punct">:</span> <span class="hl-type">String</span>
@@ -254,7 +254,7 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
 <span class="hl-keyword">opaque</span> <span class="hl-function">HasClientAuthEku</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">UInt8</span> <span class="hl-operator">→</span> <span class="hl-type">Prop</span>
 <span class="hl-keyword">opaque</span> <span class="hl-function">IsMlDsa87Pkcs8</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">UInt8</span> <span class="hl-operator">→</span> <span class="hl-type">Prop</span>
 
-<span class="hl-parameter">axiom</span> <span class="hl-type">MlDsa87Sign_length</span> <span class="hl-punct">:</span> <span class="hl-keyword">∀</span> <span class="hl-parameter">k</span> <span class="hl-parameter">m</span><span class="hl-punct">,</span> <span class="hl-punct">(</span><span class="hl-parameter">MlDsa87Sign</span> <span class="hl-parameter">k</span> <span class="hl-parameter">m</span><span class="hl-punct">).</span><span class="hl-parameter">length</span> <span class="hl-operator">=</span> <span class="hl-number">4627</span>
+<span class="hl-keyword">axiom</span> <span class="hl-function">MlDsa87Sign_length</span> <span class="hl-punct">:</span> <span class="hl-keyword">∀</span> <span class="hl-parameter">k</span> <span class="hl-parameter">m</span><span class="hl-punct">,</span> <span class="hl-punct">(</span><span class="hl-function">MlDsa87Sign</span> <span class="hl-parameter">k</span> <span class="hl-parameter">m</span><span class="hl-punct">).</span><span class="hl-parameter">length</span> <span class="hl-operator">=</span> <span class="hl-number">4627</span>
 
 <span class="hl-keyword">def</span> <span class="hl-function">hexDigit</span> <span class="hl-punct">(</span><span class="hl-parameter">n</span> <span class="hl-punct">:</span> <span class="hl-type">Nat</span><span class="hl-punct">)</span> <span class="hl-punct">:</span> <span class="hl-type">Char</span> <span class="hl-operator">:=</span> <span class="hl-string">"0123456789abcdef"</span><span class="hl-punct">.</span><span class="hl-parameter">toList</span>[<span class="hl-parameter">n</span><span class="hl-punct">]</span>!
 
@@ -272,7 +272,7 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
     <span class="hl-operator">++</span> <span class="hl-function">lp</span> <span class="hl-number">4</span> <span class="hl-punct">(</span><span class="hl-function">utf8</span> <span class="hl-punct">(</span><span class="hl-parameter">toString</span> <span class="hl-parameter">sentAt</span><span class="hl-punct">))</span>
     <span class="hl-operator">++</span> <span class="hl-function">lp</span> <span class="hl-number">4</span> <span class="hl-parameter">body</span>
 
-<span class="hl-keyword">structure</span> <span class="hl-parameter">Envelope</span> <span class="hl-keyword">where</span>
+<span class="hl-keyword">structure</span> <span class="hl-type">Envelope</span> <span class="hl-keyword">where</span>
   <span class="hl-property">certificate</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">UInt8</span>
   <span class="hl-property">signature</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">UInt8</span>
   <span class="hl-property">destination</span> <span class="hl-punct">:</span> <span class="hl-type">String</span>
