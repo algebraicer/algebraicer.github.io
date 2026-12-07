@@ -167,7 +167,7 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
 
 <span class="hl-keyword">def</span> <span class="hl-function">urlRequestBody</span> <span class="hl-punct">(</span><span class="hl-parameter">url</span> <span class="hl-punct">:</span> <span class="hl-type">String</span><span class="hl-punct">)</span> <span class="hl-punct">:</span> <span class="hl-type">List</span> <span class="hl-type">UInt8</span> <span class="hl-operator">:=</span> <span class="hl-function">utf8</span> <span class="hl-parameter">url</span>
 
-<span class="hl-keyword">def</span> <span class="hl-function">sample</span> <span class="hl-punct">:</span> <span class="hl-type">String</span> <span class="hl-operator">:=</span> <span class="hl-string">"https://example.com/taro"</span>
+<span class="hl-keyword">def</span> <span class="hl-function">sample</span> <span class="hl-punct">:</span> <span class="hl-type">String</span> <span class="hl-operator">:=</span> <span class="hl-string">"https://example.com/john"</span>
 
 <span class="hl-keyword">#eval</span> <span class="hl-punct">((</span><span class="hl-function">urlRequestBody</span> <span class="hl-function">sample</span><span class="hl-punct">).</span><span class="hl-parameter">length</span><span class="hl-punct">,</span> <span class="hl-function">hexLower</span> <span class="hl-punct">(</span><span class="hl-function">urlRequestBody</span> <span class="hl-function">sample</span><span class="hl-punct">))</span></code></pre>
       <button class="code-fold" type="button" hidden aria-expanded="false" data-label-expand="Show all" data-label-collapse="Collapse">Show all</button>
@@ -180,7 +180,7 @@ MsrrEBdvPqz/5uVlzU759kfVko8rPQ==
       <pre><code class="language-bash"><span class="hl-comment"># POST https://algebraicer-contact.algebraicspec.workers.dev/url</span>
 <span class="hl-comment"># Content-Type: text/plain; charset=utf-8</span>
 <span class="hl-comment"># body = urlRequestBody sample</span>
-<span class="hl-function">curl</span> <span class="hl-parameter">-X</span> POST https://algebraicer-contact.algebraicspec.workers.dev/url <span class="hl-parameter">-H</span> <span class="hl-string">"Content-Type: text/plain; charset=utf-8"</span> <span class="hl-parameter">--data-binary</span> <span class="hl-string">'https://example.com/taro'</span><span class="hl-operator">
+<span class="hl-function">curl</span> <span class="hl-parameter">-X</span> POST https://algebraicer-contact.algebraicspec.workers.dev/url <span class="hl-parameter">-H</span> <span class="hl-string">"Content-Type: text/plain; charset=utf-8"</span> <span class="hl-parameter">--data-binary</span> <span class="hl-string">'https://example.com/john'</span><span class="hl-operator">
 </span></code></pre>
       <button class="code-fold" type="button" hidden aria-expanded="false" data-label-expand="Show all" data-label-collapse="Collapse">Show all</button>
     </div>
